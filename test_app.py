@@ -12,6 +12,9 @@ class GreetTests(unittest.TestCase):
     def test_trims_surrounding_spaces(self) -> None:
         self.assertEqual(greet("  Alice  "), "Hello, Alice!")
 
+    def test_greets_a_person_in_chinese(self) -> None:
+        self.assertEqual(greet("Codex", "zh"), "你好，Codex！")
+
     def test_rejects_an_empty_name(self) -> None:
         with self.assertRaises(ValueError):
             greet("   ")
